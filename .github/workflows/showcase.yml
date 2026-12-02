@@ -57,10 +57,12 @@ jobs:
       # Skia is linked into the application's own wasm module (WasmBuildNative):
       # that takes the wasm-tools workload with its Emscripten
       - name: WebAssembly workload
+        working-directory: zf
         run: dotnet workload install wasm-tools
 
       - name: Publish the showcase
-        run: dotnet publish "zf/examples/ZF Wasm/ZF Wasm.csproj" --configuration Release --output publish
+        working-directory: zf
+        run: dotnet publish "examples/ZF Wasm/ZF Wasm.csproj" --configuration Release --output ../publish
 
       # the page asks for its font and assets by absolute paths — /fonts/…, /Assets/… —
       # which is why the showcase is the root of the site
